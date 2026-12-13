@@ -3,6 +3,7 @@ import { getCategory, getPost } from './data/blog'
 export type Route =
   | { name: 'home'; path: '/' }
   | { name: 'blog'; path: '/blog' }
+  | { name: 'games'; path: '/games' }
   | { name: 'category'; path: string; categorySlug: string }
   | { name: 'post'; path: string; slug: string }
   | { name: 'notFound'; path: string }
@@ -20,6 +21,7 @@ export function resolveRoute(pathname: string): Route {
 
   if (path === '/') return { name: 'home', path: '/' }
   if (path === '/blog') return { name: 'blog', path }
+  if (path === '/games') return { name: 'games', path }
 
   const segments = path.split('/').filter(Boolean)
   if (segments[0] === 'blog') {

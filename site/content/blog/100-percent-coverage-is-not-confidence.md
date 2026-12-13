@@ -1,6 +1,6 @@
 ---
 title: 100% coverage is not confidence
-date: 2026-10-14
+date: 2026-10-22
 category: Testing
 summary: Coverage measures which lines ran, not whether the behaviour is protected. A suite can be green and still tell you nothing.
 tags: Testing, Jest, React Testing Library

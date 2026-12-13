@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f4ef" />
+
+    <!-- Apply the saved theme before the first paint so there is no flash. -->
+    <script>
+      ;(function () {
+        var theme
+        try {
+          var stored = localStorage.getItem('theme')
+          if (stored === 'light' || stored === 'dark') theme = stored
+        } catch (error) {}
+        if (!theme) {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        var root = document.documentElement
+        root.dataset.theme = theme
+        root.style.colorScheme = theme
+        var meta = document.querySelector('meta[name="theme-color"]')
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#15130e' : '#f6f4ef')
+      })()
+    </script>
+
+    <!-- Set before first paint so reveal animations only hide content when JS is present. -->
+    <script>
+      document.documentElement.classList.add('js')
+    </script>
+    <noscript>
+      <style>.panel[hidden]{display:block!important}.playground__tabs{display:none!important}</style>
+    </noscript>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!--seo-->
+    <title>Games — a short break | Dikshant Patodia</title>
+    <meta name="description" content="Eleven small, dependency-free browser games — reaction, memory, typing, puzzles, and the classics. Play one at random or pick from the list." />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="author" content="Dikshant Patodia" />
+    <link rel="canonical" href="https://www.dikshantpatodia.in/games/" />
+    
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dikshant Patodia" />
+    <meta property="og:title" content="Games — a short break | Dikshant Patodia" />
+    <meta property="og:description" content="Eleven small, dependency-free browser games — reaction, memory, typing, puzzles, and the classics. Play one at random or pick from the list." />
+    <meta property="og:url" content="https://www.dikshantpatodia.in/games/" />
+    <meta property="og:image" content="https://www.dikshantpatodia.in/og.png" />
+    <meta property="og:image:alt" content="Games — a short break | Dikshant Patodia" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Games — a short break | Dikshant Patodia" />
+    <meta name="twitter:description" content="Eleven small, dependency-free browser games — reaction, memory, typing, puzzles, and the classics. Play one at random or pick from the list." />
+    <meta name="twitter:image" content="https://www.dikshantpatodia.in/og.png" />
+    <meta name="twitter:image:alt" content="Games — a short break | Dikshant Patodia" />
+    
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Games — Dikshant Patodia","url":"https://www.dikshantpatodia.in/games/","description":"Eleven small, dependency-free browser games — reaction, memory, typing, puzzles, and the classics. Play one at random or pick from the list."}</script>
+    
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.dikshantpatodia.in/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://www.dikshantpatodia.in/games/"}]}</script>
+    <!--/seo-->
+    <script type="module" crossorigin src="/assets/index-sE1Ni3XC.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/style-DCQ7bQHb.css">
+  </head>
+  <body>
+    <div id="root"><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="wrap site-header__inner"><a class="brand" href="/" aria-label="Dikshant Patodia — home"><span class="brand__mark" aria-hidden="true">DP</span><span>Dikshant Patodia</span></a><div class="site-header__actions"><nav class="nav" aria-label="Primary"><a class="nav__link" href="/#work">Work<sup aria-hidden="true">01</sup></a><a class="nav__link" href="/#playground">Playground<sup aria-hidden="true">02</sup></a><a class="nav__link" href="/#leadership">Leadership<sup aria-hidden="true">03</sup></a><a class="nav__link" href="/#journal">Journal<sup aria-hidden="true">04</sup></a><a class="nav__link" href="/games/" aria-current="page">Games<sup aria-hidden="true">05</sup></a><a class="nav__link" href="/#contact">Contact<sup aria-hidden="true">06</sup></a><a class="nav__link" href="/blog/">Blog<sup aria-hidden="true">07</sup></a></nav><button type="button" class="theme-toggle" aria-label="Toggle colour theme" title="Toggle colour theme"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun theme-toggle__sun" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon theme-toggle__moon" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg></button><button type="button" class="nav__toggle" aria-expanded="false" aria-controls="mobile-nav"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg>Menu</button></div></div></header><aside class="notice" aria-label="Featured and latest notes"><div class="notice__featured"><div class="wrap notice__inner"><span class="notice__tag"><span class="notice__pulse" aria-hidden="true"></span>Featured</span><a class="notice__link" href="/blog/what-vibe-coding-actually-changes/"><span class="notice__title">What vibe coding actually changes</span><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right notice__arrow" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><time class="notice__date" dateTime="2026-11-07">7 Nov 2026</time><a class="notice__all" href="/blog/">All <!-- -->13<!-- --> notes</a></div></div><div class="notice__latest"><div class="wrap notice__latest-inner"><span class="notice__label">Latest</span><ol class="notice__latest-list"><li><a class="notice__latest-link" href="/blog/local-first-webassembly/"><span class="notice__latest-title">Local-first web apps with WebAssembly: instant, offline, in sync</span><time dateTime="2026-12-09">9 Dec 2026</time></a></li><li><a class="notice__latest-link" href="/blog/compiler-driven-ui/"><span class="notice__latest-title">Compiler-driven UI: the end of manual memoisation</span><time dateTime="2026-12-04">4 Dec 2026</time></a></li><li><a class="notice__latest-link" href="/blog/javascript-performance-optimization/"><span class="notice__latest-title">JavaScript Performance Optimization: Building Faster Web Applications</span><time dateTime="2026-11-28">28 Nov 2026</time></a></li></ol></div></div></aside><main id="main"><div class="wrap games"><nav class="crumbs" aria-label="Breadcrumb"><ol class="crumbs__list"><li class="crumbs__item"><a href="/">Home</a><span class="crumbs__sep" aria-hidden="true">/</span></li><li class="crumbs__item"><span aria-current="page">Games</span></li></ol></nav><header class="page-head"><span class="eyebrow">Games</span><h1 class="page-head__title">Small games for a short break.</h1><p class="page-head__lede">11<!-- --> tiny games, no downloads and no accounts. Everything runs in the browser — play one picked at random, or choose from the list.</p><button class="cta" type="button" data-random-game="true">Play a random game <span aria-hidden="true">→</span></button></header><div class="hub__stage"><p class="hub__loading">Loading a game…</p><noscript><p class="hub__loading">The games need JavaScript enabled.</p></noscript></div><h2 class="hub__heading" id="all-games">All <!-- -->11<!-- --> games</h2><ul class="hub__grid" aria-labelledby="all-games"><li><a class="hub__card" href="#rock-paper-scissors" data-game="rock-paper-scissors"><span class="hub__name">Rock, paper, scissors</span><span class="hub__blurb">The classic. Best of nothing in particular.</span><span class="hub__action">Play <span aria-hidden="true">→</span></span></a></li><li><a class="hub__card" href="#number-guess" data-game="number-guess"><span class="hub__name">Number guess</span><span class="hub__blurb">Find the number between 1 and 100.</span><span class="hub__action">Play <span aria-hidden="true">→</span></span></a></li><li><a class="hub__card" href="#tic-tac-toe" data-game="tic-tac-toe"><span class="hub__name">Tic-tac-toe</span><span class="hub__blurb">Three in a row against a simple opponent.</span><span class="hub__action">Play <span aria-hidden="true">→</span></span></a></li><li><a class="hub__card" href="#memory-match" data-game="memory-match"><span class="hub__name">Memory match</span><span class="hub__blurb">Turn over cards and pair them up.</span><span class="hub__action">Play <span aria-hidden="true">→</span></span></a></li><li><a class="hub__card" href="#reaction-test" data-game="reaction-test"><span class="hub__name">Reaction test</span><span class="hub__blurb">Measure how quickly you react.</span><span class="hub__action">Play <span aria-hidden="true">→</span></span></a></li><li><a class="hub__card" href="#simon" data-game="simon"><span class="hub__name">Simon</span><span class="hub__blurb">Repeat the sequence, one step longer each round.</span><span class="hub__action">Play <span aria-hidden="true">→</span></span></a></li><li><a class="hub__card" href="#typing-test" data-game="typing-test"><span class="hub__name">Typing test</span><span class="hub__blurb">Type a sentence, get your words per minute.</span><span class="hub__action">Play <span aria-hidden="true">→</span></span></a></li><li><a class="hub__card" href="#word-scramble" data-game="word-scramble"><span class="hub__name">Word scramble</span><span class="hub__blurb">Unscramble the letters before you give up.</span><span class="hub__action">Play <span aria-hidden="true">→</span></span></a></li><li><a class="hub__card" href="#odd-one-out" data-game="odd-one-out"><span class="hub__name">Odd one out</span><span class="hub__blurb">Spot the square that is a shade off.</span><span class="hub__action">Play <span aria-hidden="true">→</span></span></a></li><li><a class="hub__card" href="#math-sprint" data-game="math-sprint"><span class="hub__name">Math sprint</span><span class="hub__blurb">As many sums as you can in 45 seconds.</span><span class="hub__action">Play <span aria-hidden="true">→</span></span></a></li><li><a class="hub__card" href="#lights-out" data-game="lights-out"><span class="hub__name">Lights out</span><span class="hub__blurb">Turn every square off. Each tap flips neighbours.</span><span class="hub__action">Play <span aria-hidden="true">→</span></span></a></li></ul></div></main><footer class="site-footer wrap"><div class="site-footer__grid"><p class="colophon">© <!-- -->2026<!-- --> <!-- -->Dikshant Patodia<!-- -->. Set in Fraunces, Inter, and JetBrains Mono. Built with Vite, React, and Tailwind CSS, and served as static files from GitHub Pages. No trackers, no analytics, no cookies.</p><nav class="footer-links" aria-label="Footer"><a href="/#top">Back to top</a><a href="/games/">Games</a><a href="/blog/">Blog</a><a href="https://github.com/dikshantpatodia" target="_blank" rel="noreferrer noopener">GitHub</a><a href="https://linkedin.com/in/dikshantpatodia" target="_blank" rel="noreferrer noopener">LinkedIn</a><a href="mailto:dikshantpatodia@gmail.com">Email</a></nav></div></footer></div>
+  </body>
+</html>

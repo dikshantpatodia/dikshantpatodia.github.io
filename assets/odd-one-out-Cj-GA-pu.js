@@ -1,0 +1,5 @@
+import{n as e}from"./utils-DtjFUMXQ.js";import{t}from"./shell-B2FLDsyS.js";var n=16;function r(r){let i=t(r,`Streak 0`,`One square is a shade off. Find it.`);i.body.innerHTML=`
+    <div class="odd__grid" role="group" aria-label="Odd one out grid">
+      ${Array.from({length:n},(e,t)=>`<button class="odd__tile" type="button" data-tile="${t}" aria-label="Square ${t+1}"></button>`).join(``)}
+    </div>
+  `;let a=[...i.body.querySelectorAll(`[data-tile]`)],o=0,s=1,c=0,l=()=>{let t=Math.max(2,11-s),n=e(28,44),r=Math.min(92,Math.max(8,n+(Math.random()<.5?t:-t))),i=`hsl(0 0% ${n}%)`,o=`hsl(0 0% ${r}%)`;c=e(0,15),a.forEach((e,t)=>{e.style.background=t===c?o:i})};a.forEach((e,t)=>{e.addEventListener(`click`,()=>{if(t===c){o+=1,s+=1,i.status.textContent=`Streak ${o}`,i.note.textContent=`Found it. Next grid.`,l();return}let e=c+1;o=0,s=1,i.status.textContent=`Streak 0`,i.note.textContent=`Missed — it was square ${e}. New grid.`,l()})}),i.reset.addEventListener(`click`,()=>{o=0,s=1,i.status.textContent=`Streak 0`,i.note.textContent=`One square is a shade off. Find it.`,l()}),l()}export{r as mount};

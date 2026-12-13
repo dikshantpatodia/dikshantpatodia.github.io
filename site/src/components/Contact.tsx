@@ -8,7 +8,7 @@ export function Contact() {
       <div className="contact__grid">
         <Reveal>
           <p className="eyebrow" style={{ marginBottom: '1.25rem' }}>
-            05 — Contact
+            06 — Contact
           </p>
           <h2 className="contact__display" id="contact-title">
             Let’s talk about the parts that are <em>hard to retrofit</em>.

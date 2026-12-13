@@ -1,6 +1,6 @@
 ---
 title: When micro frontends are worth their complexity
-date: 2026-10-05
+date: 2026-10-04
 category: Architecture
 summary: Micro frontends are an organisational solution wearing a technical costume. If the teams do not need independent deploys, the architecture is just overhead.
 tags: Micro frontends, Architecture, Module Federation

@@ -1,6 +1,6 @@
 ---
 title: "Local-first web apps with WebAssembly: instant, offline, in sync"
-date: 2026-11-11
+date: 2026-12-09
 category: Architecture
 summary: Ship the database to the browser. How local-first sync, SQLite in WASM and conflict resolution work — and why the hard part is never the storage.
 tags: Local-first, WebAssembly, Offline, CRDT, IndexedDB

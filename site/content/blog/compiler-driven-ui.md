@@ -1,6 +1,6 @@
 ---
 title: "Compiler-driven UI: the end of manual memoisation"
-date: 2026-11-06
+date: 2026-12-04
 category: Performance
 summary: React Compiler removes the dependency array from your job. What it does at build time, where signals beat it, and the cases neither one fixes.
 tags: React Compiler, Signals, Fine-grained reactivity, React performance

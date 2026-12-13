@@ -1,6 +1,6 @@
 ---
 title: Designing a component library teams actually adopt
-date: 2026-10-11
+date: 2026-10-16
 category: Design systems
 summary: A component library succeeds or fails on adoption. If teams route around it, the API is the problem — not their discipline.
 tags: Design systems, Storybook, npm packages

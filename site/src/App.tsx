@@ -6,6 +6,7 @@ import { EasterEgg } from '@/components/ui/EasterEgg'
 import { BlogCategoryPage } from '@/pages/BlogCategory'
 import { BlogIndex } from '@/pages/BlogIndex'
 import { BlogPostPage } from '@/pages/BlogPost'
+import { GamesPage } from '@/pages/GamesPage'
 import { Home } from '@/pages/Home'
 import { NotFound } from '@/pages/NotFound'
 import { resolveRoute } from '@/routes'
@@ -29,6 +30,7 @@ export function App({ pathname }: { pathname: string }) {
       <main id="main">
         {route.name === 'home' ? <Home /> : null}
         {route.name === 'blog' ? <BlogIndex /> : null}
+        {route.name === 'games' ? <GamesPage /> : null}
         {route.name === 'category' ? <BlogCategoryPage categorySlug={route.categorySlug} /> : null}
         {route.name === 'post' ? <BlogPostPage slug={route.slug} /> : null}
         {route.name === 'notFound' ? <NotFound /> : null}

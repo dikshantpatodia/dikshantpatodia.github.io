@@ -1,6 +1,6 @@
 ---
 title: The hidden cost of one more abstraction
-date: 2026-10-17
+date: 2026-10-28
 category: Architecture
 summary: Every abstraction is a public interface you now owe to everyone who uses it. The cost arrives later, and it arrives quietly.
 tags: Architecture, Design systems

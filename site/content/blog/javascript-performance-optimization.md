@@ -1,6 +1,6 @@
 ---
 title: "JavaScript Performance Optimization: Building Faster Web Applications"
-date: 2026-11-02
+date: 2026-11-28
 category: Performance
 summary: Debounce what, memoise where? A diagnosis-first guide to debouncing, throttling, memoisation, lazy loading, delegation and the leaks that outlive other fixes.
 tags: JavaScript, Performance, Core Web Vitals, React

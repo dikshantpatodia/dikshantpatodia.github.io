@@ -1,6 +1,6 @@
 ---
 title: "Micro Frontends: Scaling React Applications Beyond a Monolith"
-date: 2026-10-31
+date: 2026-11-22
 category: Architecture
 summary: Module Federation makes the build easy and the contracts hard. A guide to shells, remotes, shared React, version skew and deployments that stay independent.
 tags: Micro frontends, Module Federation, React, Architecture

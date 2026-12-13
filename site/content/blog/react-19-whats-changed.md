@@ -1,6 +1,6 @@
 ---
 title: "React 19: What's Changed and What Frontend Developers Should Know"
-date: 2026-10-29
+date: 2026-11-17
 category: Engineering practice
 summary: React 19 moves the data layer into the component tree. Actions, useOptimistic, server components and the removals that quietly delete code — with the caveats.
 tags: React, React 19, Server Components, Actions, TypeScript

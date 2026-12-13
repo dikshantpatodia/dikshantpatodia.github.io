@@ -32,7 +32,7 @@ export const signals: Signal[] = [
   { value: '8+', label: 'years in frontend engineering' },
   { value: 'Many', label: 'micro frontends shipped across products' },
   { value: '1000+', label: 'automated tests authored' },
-  { value: '33.2%', label: 'LCP & INP gain, among several projects' },
+  { value: '33.2%', label: 'LCP, INP & CLS gain, among several projects' },
 ]
 
 export const caseStudies: CaseStudy[] = [
@@ -103,7 +103,7 @@ export const caseStudies: CaseStudy[] = [
       'Made an explicit budget a merge gate instead of an aspiration',
     ],
     outcome: [
-      { value: '33.2%', label: 'LCP & INP — one product, of several' },
+      { value: '33.2%', label: 'LCP, INP & CLS — one product, of several' },
       { value: 'Route-based', label: 'code splitting' },
       { value: 'Budgeted', label: 'performance in review' },
     ],

@@ -30,6 +30,11 @@ export function latestPosts(count: number): BlogPost[] {
   return blogPosts.slice(0, count)
 }
 
+/** The newest posts that are not `slug`, e.g. for a "latest" strip beside a feature. */
+export function latestPostsExcluding(slug: string | undefined, count: number): BlogPost[] {
+  return blogPosts.filter((post) => post.slug !== slug).slice(0, count)
+}
+
 /** The post pinned with `featured: true`; the newest post when none is pinned. */
 export function featuredPost(): BlogPost | undefined {
   return blogPosts.find((post) => post.featured) ?? blogPosts[0]

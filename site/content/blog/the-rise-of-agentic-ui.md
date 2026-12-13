@@ -1,6 +1,6 @@
 ---
 title: The rise of agentic UI: interfaces that think and act
-date: 2026-10-27
+date: 2026-11-12
 category: AI
 summary: Agentic interfaces turn intent into action. A React and TypeScript walkthrough of context, tools, approvals, streaming, MCP — and what decides whether it ships.
 tags: Agentic UI, MCP, React, AI agents, Frontend architecture

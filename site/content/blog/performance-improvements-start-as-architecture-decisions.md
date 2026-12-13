@@ -1,6 +1,6 @@
 ---
 title: Performance improvements usually start as architecture decisions
-date: 2026-10-08
+date: 2026-10-10
 category: Performance
 summary: By the time you are tuning a component, the expensive decisions have already been made — in what ships, when it ships, and who has to pay for it.
 tags: Performance, Core Web Vitals, Code splitting

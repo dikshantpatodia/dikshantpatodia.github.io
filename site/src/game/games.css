@@ -1,0 +1,610 @@
+/* ==========================================================================
+   Games
+   A card with a thin rule, deliberately monochrome so the games read as a set.
+   The palette follows the site theme. Loaded as its own asset by `style.ts` and only when a game is
+   about to mount, so no page pays for it up front.
+   ========================================================================== */
+
+.game,
+.game *,
+.game *::before,
+.game *::after,
+.play-card *,
+.hub-stage * {
+  box-sizing: border-box;
+}
+
+/* Game palette --------------------------------------------------------------
+   The games stay monochrome; only the two ends of that scale change with the
+   site theme. */
+:root {
+  --game-card: #fff;
+  --game-ink: #0a0a0a;
+  --game-ink-soft: #2b2b2b;
+  --game-muted: #6b6b6b;
+  --game-body: #4a4a4a;
+  --game-faint: #9a9a9a;
+  --game-soft: #f4f4f4;
+  --game-soft-2: #f2f2f2;
+  --game-line: #e6e6e6;
+}
+html[data-theme='dark'] {
+  --game-card: #1b1812;
+  --game-ink: #f2eee3;
+  --game-ink-soft: #d6cfc0;
+  --game-muted: #a49c8b;
+  --game-body: #cfc8b9;
+  --game-faint: #857d6c;
+  --game-soft: #242019;
+  --game-soft-2: #2b261e;
+  --game-line: #343026;
+}
+
+/* Shared shell -------------------------------------------------------------- */
+
+.game {
+  display: grid;
+  gap: clamp(1rem, 2.2vw, 1.5rem);
+  padding: clamp(1rem, 2.4vw, 1.6rem);
+  background: var(--game-card);
+  border: 1px solid var(--game-ink);
+  color: var(--game-ink);
+}
+
+.game__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.game__label {
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--game-muted);
+}
+
+.game__reset,
+.game__btn,
+.game__input,
+.game__pad {
+  appearance: none;
+  margin: 0;
+  border: 1px solid var(--game-ink);
+  background: var(--game-card);
+  color: inherit;
+  font: inherit;
+}
+
+.game__reset {
+  padding: 0.4rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.game__reset:hover {
+  background: var(--game-soft-2);
+}
+
+.game__body {
+  display: grid;
+  gap: clamp(0.9rem, 2vw, 1.2rem);
+}
+
+.game__note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.4em;
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--game-body);
+}
+
+.game__note strong {
+  color: var(--game-ink);
+  font-weight: 600;
+}
+
+.game__note:empty {
+  min-height: 0;
+}
+
+/* Controls ------------------------------------------------------------------ */
+
+.game__row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.game__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.72rem 0.8rem;
+  font-size: 0.9375rem;
+}
+
+.game__input::placeholder {
+  color: var(--game-faint);
+}
+
+.game__btn {
+  padding: 0.72rem 1rem;
+  font-size: 0.9375rem;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.game__btn:hover {
+  background: var(--game-soft);
+}
+
+.game__btn:active {
+  background: var(--game-ink);
+  color: var(--game-card);
+}
+
+.game__btn--solid {
+  background: var(--game-ink);
+  color: var(--game-card);
+}
+
+.game__btn--solid:hover {
+  background: var(--game-ink-soft);
+}
+
+.game__reset:focus-visible,
+.game__btn:focus-visible,
+.game__input:focus-visible,
+.game__pad:focus-visible,
+.game__grid button:focus-visible,
+.ttt__cell:focus-visible,
+.mem__card:focus-visible,
+.simon__pad:focus-visible,
+.odd__tile:focus-visible,
+.lights__cell:focus-visible {
+  outline: 1px solid var(--game-ink);
+  outline-offset: 2px;
+}
+
+.game__grid {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.game__grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.game__grid .game__btn {
+  min-height: 3.1rem;
+  padding: 0.9rem 0.5rem;
+}
+
+.game__score {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.2rem;
+  padding-block: 0.85rem;
+  border-top: 1px solid var(--game-line);
+  border-bottom: 1px solid var(--game-line);
+}
+
+.game__stat {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+}
+
+.game__stat--right {
+  margin-left: auto;
+}
+
+.game__stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--game-muted);
+}
+
+.game__stat-num {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.game__vs {
+  align-self: center;
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--game-faint);
+}
+
+/* Tic-tac-toe --------------------------------------------------------------- */
+
+.ttt {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  max-width: 22rem;
+  margin-inline: auto;
+  border: 1px solid var(--game-ink);
+  background: var(--game-ink);
+}
+
+.ttt__cell {
+  aspect-ratio: 1;
+  margin: 0;
+  border: 0;
+  background: var(--game-card);
+  color: var(--game-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 5vw, 2.2rem);
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.ttt__cell:hover:not(:disabled) {
+  background: var(--game-soft);
+}
+
+.ttt__cell:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+/* Memory match -------------------------------------------------------------- */
+
+.mem {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  max-width: 26rem;
+  margin-inline: auto;
+}
+
+.mem__card {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 4;
+  margin: 0;
+  border: 1px solid var(--game-ink);
+  background: var(--game-card);
+  color: var(--game-ink);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.mem__card:hover:not(.is-up):not(:disabled) {
+  background: var(--game-soft);
+}
+
+.mem__card.is-up {
+  background: var(--game-soft-2);
+}
+
+.mem__card.is-matched {
+  background: var(--game-ink);
+  color: var(--game-card);
+}
+
+.mem__card:disabled {
+  cursor: default;
+}
+
+/* Reaction test ------------------------------------------------------------- */
+
+.game__pad {
+  width: 100%;
+  min-height: 10rem;
+  padding: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.12s ease,
+    color 0.12s ease;
+}
+
+.game__pad[data-mode='waiting'] {
+  background: var(--game-soft-2);
+}
+
+.game__pad[data-mode='ready'] {
+  background: var(--game-ink);
+  color: var(--game-card);
+}
+
+/* Simon --------------------------------------------------------------------- */
+
+.simon {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  max-width: 24rem;
+  margin-inline: auto;
+}
+
+.simon__pad {
+  aspect-ratio: 2 / 1;
+  margin: 0;
+  border: 1px solid var(--game-ink);
+  background: var(--game-card);
+  color: var(--game-ink);
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition:
+    background-color 0.12s ease,
+    color 0.12s ease;
+}
+
+.simon__pad:hover {
+  background: var(--game-soft);
+}
+
+.simon__pad.is-flash {
+  background: var(--game-ink);
+  color: var(--game-card);
+}
+
+/* Typing test --------------------------------------------------------------- */
+
+.type__text {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--game-body);
+}
+
+.type__input {
+  width: 100%;
+}
+
+/* Word scramble ------------------------------------------------------------- */
+
+.scramble__word {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(1.35rem, 4vw, 1.85rem);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+/* Odd one out --------------------------------------------------------------- */
+
+.odd__grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  max-width: 22rem;
+  margin-inline: auto;
+}
+
+.odd__tile {
+  aspect-ratio: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+/* Math sprint --------------------------------------------------------------- */
+
+.math__question {
+  min-height: 1em;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  line-height: 1.1;
+}
+
+/* Lights out ---------------------------------------------------------------- */
+
+.lights {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  max-width: 18rem;
+  margin-inline: auto;
+  border: 1px solid var(--game-ink);
+  background: var(--game-ink);
+}
+
+.lights__cell {
+  aspect-ratio: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--game-card);
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.lights__cell.is-on {
+  background: var(--game-ink);
+}
+
+/* Home feature -------------------------------------------------------------- */
+
+.play-card {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.play-card__head {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.play-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+  line-height: 1.2;
+}
+
+.play-card__blurb {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: 0.9375rem;
+}
+
+.play-card__stage {
+  min-height: 14rem;
+}
+
+.play-card__stage:empty::before {
+  content: 'Loading game…';
+  display: block;
+  padding: 1rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--game-muted);
+}
+
+.play-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.play-card__all {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  text-underline-offset: 0.35em;
+}
+
+.play-card__all:hover {
+  color: var(--color-accent);
+}
+
+/* Games page stage ---------------------------------------------------------- */
+
+.hub-stage {
+  display: grid;
+  gap: clamp(1rem, 2.5vw, 1.5rem);
+  scroll-margin-top: 6rem;
+}
+
+.hub-stage__head {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.hub-stage__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.5vw, 2.1rem);
+  line-height: 1.15;
+}
+
+.hub-stage__title:focus {
+  outline: none;
+}
+
+.hub-stage__title:focus-visible {
+  outline: 1px solid var(--color-ink);
+  outline-offset: 4px;
+}
+
+.hub-stage__blurb {
+  margin: 0;
+  color: var(--color-ink-soft);
+}
+
+.hub-stage__slot:empty {
+  min-height: 14rem;
+}
+
+.hub-stage__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hub-stage__all {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  text-underline-offset: 0.35em;
+}
+
+.hub-stage__all:hover {
+  color: var(--color-accent);
+}
+
+/* Small screens ------------------------------------------------------------- */
+
+@media (max-width: 30rem) {
+  .game__row {
+    flex-wrap: wrap;
+  }
+
+  .game__row .game__btn {
+    flex: 1;
+  }
+
+  .game__grid .game__btn {
+    min-height: 2.9rem;
+    padding: 0.8rem 0.35rem;
+    font-size: 0.875rem;
+  }
+
+  .game__stat-num {
+    font-size: 1.6rem;
+  }
+
+  .play-card__stage,
+  .hub-stage__slot:empty {
+    min-height: 17rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game__reset,
+  .game__btn,
+  .game__pad,
+  .ttt__cell,
+  .mem__card,
+  .simon__pad,
+  .lights__cell {
+    transition: none;
+  }
+}

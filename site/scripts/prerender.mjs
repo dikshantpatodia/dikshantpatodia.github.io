@@ -8,6 +8,7 @@
  *
  *   /                       -> dist/index.html
  *   /blog                   -> dist/blog/index.html
+ *   /games                  -> dist/games/index.html
  *   /blog/category/<cat>    -> dist/blog/category/<cat>/index.html
  *   /blog/<slug>            -> dist/blog/<slug>/index.html
  *
@@ -29,6 +30,12 @@ const DEFAULT_DESCRIPTION =
 
 const BLOG_DESCRIPTION =
   'Short essays on architecture, performance, design systems, and testing — the frontend decisions that are easy to get wrong.'
+
+const GAMES_DESCRIPTION =
+  'Eleven small, dependency-free browser games — reaction, memory, typing, puzzles, and the classics. Play one at random or pick from the list.'
+
+/** Launch date for the games page, used as its sitemap lastmod. */
+const GAMES_UPDATED = '2026-11-21'
 
 const dist = fileURLToPath(new URL('../dist', import.meta.url))
 
@@ -218,6 +225,31 @@ const routes = [
         ],
       }),
   },
+  {
+    path: '/games',
+    file: 'games/index.html',
+    lastmod: GAMES_UPDATED,
+    seo: () =>
+      head({
+        title: `Games — a short break | ${SITE_NAME}`,
+        description: GAMES_DESCRIPTION,
+        canonical: url('/games'),
+        image: `${ORIGIN}/og.png`,
+        structured: [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'CollectionPage',
+            name: `Games — ${SITE_NAME}`,
+            url: url('/games'),
+            description: GAMES_DESCRIPTION,
+          },
+          breadcrumb([
+            { name: 'Home', path: '/' },
+            { name: 'Games', path: '/games' },
+          ]),
+        ],
+      }),
+  },
   ...categories.map((category) => ({
     path: `/blog/category/${category.slug}`,
     file: `blog/category/${category.slug}/index.html`,
@@ -325,6 +357,7 @@ const lastmod = latestActivity(posts) || new Date().toISOString().slice(0, 10)
 const urlEntries = [
   { loc: url('/'), priority: '1.0', changefreq: 'monthly', lastmod },
   { loc: url('/blog'), priority: '0.9', changefreq: 'weekly', lastmod },
+  { loc: url('/games'), priority: '0.6', changefreq: 'monthly', lastmod: GAMES_UPDATED },
   ...categories.map((category) => ({
     loc: url(`/blog/category/${category.slug}`),
     priority: '0.5',

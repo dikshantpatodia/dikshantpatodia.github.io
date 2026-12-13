@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Menu, X } from 'lucide-react'
+import { ThemeToggle } from '@/components/ThemeToggle'
 import { profile } from '@/data/content'
 
 const NAV = [
@@ -8,14 +9,16 @@ const NAV = [
   { href: '/#playground', label: 'Playground', index: '02' },
   { href: '/#leadership', label: 'Leadership', index: '03' },
   { href: '/#journal', label: 'Journal', index: '04' },
-  { href: '/#contact', label: 'Contact', index: '05' },
-  { href: '/blog/', label: 'Blog', index: '06' },
+  { href: '/games/', label: 'Games', index: '05' },
+  { href: '/#contact', label: 'Contact', index: '06' },
+  { href: '/blog/', label: 'Blog', index: '07' },
 ] as const
 
 export function SiteHeader({ currentPath = '/' }: { currentPath?: string }) {
   const [open, setOpen] = useState(false)
   const reduce = useReducedMotion()
   const onBlog = currentPath.startsWith('/blog')
+  const onGames = currentPath.startsWith('/games')
 
   useEffect(() => {
     if (!open) return
@@ -36,33 +39,38 @@ export function SiteHeader({ currentPath = '/' }: { currentPath?: string }) {
           <span>{profile.name}</span>
         </a>
 
-        <nav className="nav" aria-label="Primary">
-          {NAV.map((item) => {
-            const isBlog = item.href === '/blog/'
-            return (
-              <a
-                key={item.href}
-                className="nav__link"
-                href={item.href}
-                aria-current={isBlog && onBlog ? 'page' : undefined}
-              >
-                {item.label}
-                <sup aria-hidden="true">{item.index}</sup>
-              </a>
-            )
-          })}
-        </nav>
+        <div className="site-header__actions">
+          <nav className="nav" aria-label="Primary">
+            {NAV.map((item) => {
+              const isBlog = item.href === '/blog/'
+              const isGames = item.href === '/games/'
+              return (
+                <a
+                  key={item.href}
+                  className="nav__link"
+                  href={item.href}
+                  aria-current={(isBlog && onBlog) || (isGames && onGames) ? 'page' : undefined}
+                >
+                  {item.label}
+                  <sup aria-hidden="true">{item.index}</sup>
+                </a>
+              )
+            })}
+          </nav>
 
-        <button
-          type="button"
-          className="nav__toggle"
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          onClick={() => setOpen((value) => !value)}
-        >
-          {open ? <X size={16} aria-hidden="true" /> : <Menu size={16} aria-hidden="true" />}
-          {open ? 'Close' : 'Menu'}
-        </button>
+          <ThemeToggle />
+
+          <button
+            type="button"
+            className="nav__toggle"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? <X size={16} aria-hidden="true" /> : <Menu size={16} aria-hidden="true" />}
+            {open ? 'Close' : 'Menu'}
+          </button>
+        </div>
       </div>
 
       <AnimatePresence>

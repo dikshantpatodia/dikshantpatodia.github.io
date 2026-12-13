@@ -30,7 +30,9 @@ runtime server, no database, and no client-side routing.
 
 The home page is a single editorial page: hero, a latest-posts banner, case
 studies, an interactive engineering playground, leadership notes, the journal,
-and contact. The blog lives at `/blog` with per-category and per-post pages.
+a games section that shows one of eleven small browser games, and contact. The
+blog lives at `/blog` with per-category and per-post pages; all eleven games have
+a hub at `/games`.
 
 ## Stack
 
@@ -61,8 +63,9 @@ site/                      Vite application (the source of truth)
   src/
     App.tsx                Route switch shared by SSR and the browser
     components/            Page sections, header/footer, notice bar, cards
-    pages/                 Home, blog index, category, post, 404
-    data/                  Typed site copy, post helpers, shared types
+    game/                  Eleven vanilla games, shared shell, lazy registry + CSS
+    pages/                 Home, games, blog index, category, post, 404
+    data/                  Typed site copy, post helpers, game catalogue, types
     lib/                   Head sync, API client, resource hook, class helper
     styles/index.css       Tokens, base styles, every component style
   public/                  Files copied verbatim into the build (og.png, icons, sw.js)
@@ -132,8 +135,8 @@ because they are injected by the prerender step.
    - renders a 1200×630 social card per post;
    - writes `sitemap.xml`.
 
-A current build produces **21 routes** (13 posts, 6 categories, home, blog index)
-plus **13 post social cards**. The 404 page is intentionally excluded from the
+A current build produces **22 routes** (13 posts, 6 categories, home, blog index,
+games) plus **13 post social cards**. The 404 page is intentionally excluded from the
 sitemap and marked `noindex`.
 
 The Vite plugin exposes the same posts to the app as the virtual module
@@ -216,7 +219,33 @@ Behaviour worth knowing:
   archive without further edits. The home banner leads with the post marked
   `featured: true`, then the newest posts; the journal continues from there.
   The notice bar shows that same featured note on every page (`Featured`), and
-  the newest note when nothing is pinned (`New`).
+  the newest note when nothing is pinned (`New`). On screens 900px and wider it
+  adds a second line with the three newest notes excluding the featured one;
+  phones keep the single-line bar.
+
+## Games
+
+The site ships eleven small, dependency-free browser games: rock-paper-scissors,
+number guess, tic-tac-toe, memory match, reaction test, Simon, typing test, word
+scramble, odd one out, math sprint, and lights out.
+
+- `site/src/data/games.ts` is the catalogue — slug, name, and one-line blurb.
+  The hub grid is prerendered from it, so the page has real content before any
+  JavaScript runs.
+- `site/src/game/` holds one module per game plus the shared shell, stylesheet,
+  and random helpers. Every game exports `mount(root)` and uses plain DOM; modules
+  are loaded only when played.
+- `/games` renders the catalogue at build time. On mount it imports the engine
+  and shows a random game; the cards and CTAs are links/buttons handled by that
+  engine, so the page needs no per-game React state.
+- The home page's games section (`src/components/PlayGame.tsx`) imports the
+  engine when it approaches the viewport and shows a different random game on
+  every visit. "Play another game" swaps it without a reload, and "All 11 games"
+  links to the hub.
+
+To add a game, add a catalogue entry, a module in `src/game/`, and a loader in
+`src/game/registry.ts`. The hub grid, the random picker, and the count copy
+update automatically.
 
 ## New-post alerts
 
@@ -373,6 +402,11 @@ On-page rules:
 - The home page contains no raster images; social cards are separate files.
 - The notice bar and latest-posts banner are plain markup with no images, so
   they cannot cause layout shift.
+- Games are separate chunks. The home games section imports the small
+  registry/shell chunk when it is within 400px of the viewport, then fetches only
+  the chosen game's module and one shared stylesheet. Nothing game-related is in
+  the initial JS or CSS, and the section's height is reserved in the base
+  stylesheet.
 
 ## Design system and styling
 
@@ -402,6 +436,26 @@ The visual language is editorial: warm paper, near-black ink, serif display
 type, mono labels, hairline rules, and one accent colour. New UI should reuse
 these tokens rather than introducing new colours or type sizes.
 
+### Light and dark themes
+
+The light palette is the default. A `data-theme="dark"` attribute on `<html>`
+overrides the same tokens (warm charcoal paper, warm off-white ink, a lighter
+cobalt for links and focus rings) plus a few semantic tokens: `--color-on-accent`
+for text on filled buttons, `--color-code-bg`/`--color-code-ink` for code blocks,
+and the `--notice-*` set for the announcement strip. No component owns a
+theme-specific colour; they all read the tokens, so new components inherit dark
+mode automatically. The games use their own `--game-*` scale, defined in
+`site/src/game/games.css` and inverted the same way.
+
+A small inline script in `site/index.html` applies the saved theme before the
+first paint: `localStorage` wins, otherwise `prefers-color-scheme` decides. The
+header toggle (`site/src/components/ThemeToggle.tsx`) flips and persists the
+choice; `site/src/lib/theme.ts` also follows OS changes while no explicit choice
+exists, syncs other tabs, and updates `<meta name="theme-color">`. Because the
+bootstrap runs before React, the server-rendered markup is identical in both
+themes and hydration stays clean. Social cards are generated light and are not
+affected.
+
 ## Accessibility
 
 - A skip link precedes the header on every page.
@@ -416,6 +470,10 @@ these tokens rather than introducing new colours or type sizes.
 - Landmarks are explicit: `header`, `nav`, `main`, `footer`, and a labelled
   `aside` for the latest-article notice.
 - Status changes (copy-email confirmation, playground detail) use `aria-live`.
+- Games use native buttons and inputs; results are announced through one polite
+  live region per game, and focus styles stay visible on every control.
+- The light/dark toggle is a native button with an `aria-label` that names the
+  mode it switches to, a tooltip, and the shared focus-visible treatment.
 
 ## Configuration reference
 
